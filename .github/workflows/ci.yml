@@ -184,3 +184,11 @@ jobs:
           [[ $(curl -sk --max-time 10 --resolve localhost:443:127.0.0.1 https://localhost/) == v2 ]]
           diff test/sites/v2/localhost.caddy /opt/edge-e2e/caddy/sites/localhost.caddy
           [[ $(docker inspect -f '{{.Id}}' edge-caddy-1) == $(cat "$RUNNER_TEMP/caddy_id") ]]
+
+      # Caddy cannot start while another process on the runner has port 80 or 443,
+      # and Docker's error does not name the process.
+      - name: Show what holds ports 80 and 443
+        if: failure()
+        run: |
+          sudo ss -anptu '( sport = :80 or sport = :443 )'
+          docker ps -a
