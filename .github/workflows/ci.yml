@@ -77,7 +77,10 @@ jobs:
           cp -r test/sites/v1 e2e-sites
           {
             echo "user=$USER"
-            echo "known_hosts=$(ssh-keyscan -t ed25519 127.0.0.1 2>/dev/null)"
+            # More than one line: OpenSSH 10 prints a comment above the host key.
+            echo "known_hosts<<END_OF_KNOWN_HOSTS"
+            ssh-keyscan -t ed25519 127.0.0.1 2>/dev/null
+            echo "END_OF_KNOWN_HOSTS"
             echo "key<<END_OF_KEY"
             cat "$RUNNER_TEMP/e2e_key"
             echo "END_OF_KEY"

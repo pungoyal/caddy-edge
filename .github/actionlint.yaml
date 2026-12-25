@@ -1,0 +1,5 @@
+# GitHub hosts this runner, but actionlint 1.7.12 does not know its name and
+# rejects it. Remove this file once the pinned actionlint accepts ubuntu-26.04.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
