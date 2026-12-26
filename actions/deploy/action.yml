@@ -95,6 +95,9 @@ runs:
           echo "  IdentitiesOnly yes"
           echo "  StrictHostKeyChecking yes"
           echo "  UserKnownHostsFile $dir/known_hosts"
+          echo "  ConnectTimeout 15"
+          echo "  ServerAliveInterval 15"
+          echo "  ServerAliveCountMax 4"
         } > "$dir/config"
 
     # caddy/ is emptied and refilled, never replaced: the container mounts that directory,
